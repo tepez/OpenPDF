@@ -6,20 +6,26 @@ on:
   pull_request:
     branches: [ '*' ]
 
+# reviewdog's github-pr-check reporter reads the PR diff and posts a check run
+permissions:
+  contents: read
+  checks: write
+  pull-requests: read
+
 jobs:
   checkstyle_job:
     runs-on: ubuntu-24.04
     name: Checkstyle job
     steps:
     - name: Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: Disable IPv6 (runner IPv4-only)
       working-directory: ${{ github.workspace }}
       run: |
         sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
         sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
     - name: Run check style
-      uses: nikitasavinov/checkstyle-action@master
+      uses: nikitasavinov/checkstyle-action@b2b59945760a9fc92400c85db8ca9a49c690b2a4 # 1.0.1
       with:
         checkstyle_config: 'checkstyle.xml'
         reporter: 'github-pr-check'
